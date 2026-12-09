@@ -82,19 +82,19 @@ export default function Home() {
               active===5 ? <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {[
-                    ["01","Bare instruction","Classify the ticket","border-white/10 bg-white/[.025]"],
-                    ["02","Format hint","Full sentence → parser breaks","border-rose-300/30 bg-rose-300/5"],
-                    ["03","Be concise","Billing / billing → case mismatch","border-rose-300/30 bg-rose-300/5"],
-                    ["04","Category detail","Ambiguous → two labels","border-rose-300/30 bg-rose-300/5"],
-                    ["05","More edge cases","Long output → latency ↑","border-amber-300/30 bg-amber-300/5"],
-                    ["06","Schema + examples","One exact label → parser works","border-mint/40 bg-mint/10"]
+                    ["01","Add the category list","Full sentence → parser breaks","border-rose-300/30 bg-rose-300/5"],
+                    ["02","Add concise + label only","BILLING / billing → case mismatch","border-rose-300/30 bg-rose-300/5"],
+                    ["03","Describe categories","Ambiguous → billing/technical","border-rose-300/30 bg-rose-300/5"],
+                    ["04","Forbid two labels","Explanation instead of one label","border-rose-300/30 bg-rose-300/5"],
+                    ["05","Add edge-case paragraphs","2,000+ chars → latency ↑, no gain","border-amber-300/30 bg-amber-300/5"],
+                    ["06","Schema + 2 examples","Parser works; predicts BILLING every time","border-amber-300/30 bg-amber-300/5"]
                   ].map(x=><div key={x[0]} className={`rounded-xl border p-3 ${x[3]}`}><div className="flex items-center justify-between text-[10px] text-white/40"><span>PASS {x[0]}</span><span>{x[0]==="06"?"✓":"↗"}</span></div><div className="mt-2 text-sm font-semibold">{x[1]}</div><div className="mt-1 text-xs leading-5 text-white/45">{x[2]}</div></div>)}
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <div className="rounded-xl border border-rose-300/25 bg-rose-300/[.05] p-4"><div className="text-[10px] font-bold tracking-[.16em] text-rose-200">PASS 4 · DIAGNOSTIC FAILURE</div><div className="mt-2 text-sm font-semibold">Wrong problem identified</div><p className="mt-1 text-xs leading-5 text-white/55">Added category explanations instead of the missing one-label output constraint.</p></div>
                   <div className="rounded-xl border border-amber-300/25 bg-amber-300/[.05] p-4"><div className="text-[10px] font-bold tracking-[.16em] text-amber-200">PASS 5 · ENGINEERING FAILURE</div><div className="mt-2 text-sm font-semibold">More cost, no accuracy gain</div><p className="mt-1 text-xs leading-5 text-white/55">Verbose prompt → verbose output (over 2,000 characters) → higher latency, without better accuracy.</p></div>
                 </div>
-                <div className="rounded-xl border border-mint/30 bg-mint/[.06] p-4"><div className="text-[10px] font-bold tracking-[.18em] text-mint">THE STRUCTURAL FIX</div><div className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold"><span className="rounded-lg bg-white/[.06] px-3 py-2">Exact output contract</span><span className="text-mint">+</span><span className="rounded-lg bg-white/[.06] px-3 py-2">Few-shot examples</span><span className="text-mint">→</span><span className="rounded-lg bg-mint/15 px-3 py-2 text-mint">Stable label</span></div></div>
+                <div className="rounded-xl border border-mint/30 bg-mint/[.06] p-4"><div className="text-[10px] font-bold tracking-[.18em] text-mint">THE STRUCTURAL FIX</div><div className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold"><span className="rounded-lg bg-white/[.06] px-3 py-2">Exactly one uppercase label</span><span className="text-mint">+</span><span className="rounded-lg bg-white/[.06] px-3 py-2">Input / output examples</span><span className="text-mint">→</span><span className="rounded-lg bg-mint/15 px-3 py-2 text-mint">Parser-safe format</span></div><p className="mt-2 text-xs leading-5 text-white/45">Then test category accuracy separately, especially on ambiguous tickets.</p></div>
               </div> :
               <div className="grid gap-2 sm:grid-cols-2">{[["01","ROLE","Who is Claude?","border-violet/40 bg-violet/10"],["02","TASK","What should it do?","border-sky-400/40 bg-sky-400/10"],["03","CONTEXT","What does it need?","border-mint/40 bg-mint/10"],["04","OUTPUT","What should it return?","border-pink-400/40 bg-pink-400/10"]].map(x=><div key={x[0]} className={`rounded-2xl border p-4 ${x[3]}`}><div className="text-[10px] text-white/40">{x[0]} / {x[1]}</div><div className="mt-2 text-lg font-semibold">{x[2]}</div></div>)}</div>}
             <div className="mt-6 flex gap-3 rounded-xl bg-white/[.035] p-4"><Lightbulb size={16} className="mt-0.5 shrink-0 text-amber-200"/><p className="text-xs leading-5 text-white/55">{active===3 ? "The model requests. Your application executes. The result returns to the model." : active===5 ? "If three re-prompts in a row have not worked, stop adding text. Diagnose which technique is missing." : "Treat a prompt like a compact brief. Each section removes one kind of guesswork."}</p></div>
