@@ -14,6 +14,20 @@ const lessons = [
   { id: "extended-thinking", group: "08 · REASONING", title: "Extended thinking: calibrate the effort", time: "9 min", tag: "THINKING STRATEGY", intro: "Prompting shapes what Claude produces. Extended thinking shapes how much work it does before answering. Enable it when deeper reasoning is worth the extra token cost — not by default.", points: ["Enable thinking when needed", "Match effort to task depth", "Keep thinking blocks unchanged in tool loops", "Use constrained prompts for mechanical tasks"], example: "Enable extended thinking when the task needs multi-step reasoning or agent planning.\n\nEffort: match depth to the problem.\n\nFor tool loops: carry every thinking block forward exactly as returned — including redacted blocks and signatures.\n\nDo not edit, summarize, or drop thinking blocks." }
 ];
 
+const moduleOutline = [
+  { n: "01", title: "Orientation", items: [] },
+  { n: "02", title: "Prompting Craft", items: ["Teaching", "Watch Out", "Checkpoint"] },
+  { n: "03", title: "Extended Thinking", items: ["Teaching", "Checkpoint"] },
+  { n: "04", title: "Tool-use and Schema Design", items: ["Teaching", "Watch Out", "Checkpoint"] },
+  { n: "05", title: "Streaming Responses", items: ["Teaching", "Watch Out", "Checkpoint"] },
+  { n: "06", title: "Context Engineering", items: ["Teaching", "Watch Out", "Checkpoint"] },
+  { n: "07", title: "Agent Construction", items: ["Teaching", "Watch Out", "Checkpoint"] },
+  { n: "08", title: "Agent Memory", items: ["Teaching", "Watch Out", "Checkpoint"] },
+  { n: "09", title: "Cumulative Debug Task", items: ["Identify", "Fix"] },
+  { n: "10", title: "Multimodal and Batch Ingestion", items: ["Teaching", "Watch Out", "Checkpoint"] },
+  { n: "11", title: "Module Wrap-up", items: ["Recap", "Glossary", "Module Complete"] }
+];
+
 const quiz = [
   { q: "Which prompt gives Claude the least room to guess?", a: ["Do something useful", "Review this code for XSS; return findings by severity", "Be smart and concise"], correct: 1, why: "A clear task and success criteria make the expected work observable." },
   { q: "Who actually executes a tool call?", a: ["The model itself", "The application / tool runtime", "The user’s browser automatically"], correct: 1, why: "The model requests a tool. Your application executes it and sends the result back." },
@@ -59,7 +73,7 @@ export default function Home() {
     <header className="relative z-20 border-b border-white/[.07]">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 lg:px-8">
         <div className="flex items-center gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet text-xl font-black text-[#17131f]">C</div><div><div className="text-sm font-semibold tracking-wide">CLAUDE <span className="text-violet">LEARNING HUB</span></div><div className="text-[10px] tracking-[.2em] text-white/35">VISUAL STUDY SPACE</div></div></div>
-        <div className="hidden items-center gap-5 md:flex"><span className="text-[10px] tracking-[.2em] text-white/40">FOUNDATIONS TRACK</span><button onClick={() => setSearchOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2 text-xs text-white/60"><Search size={14}/> Search <kbd className="ml-2 border border-white/10 px-1">/</kbd></button></div>
+        <div className="hidden items-center gap-5 md:flex"><span className="text-[10px] tracking-[.2em] text-white/40">PRODUCTION-GRADE PROMPTING · MODULE 02</span><button onClick={() => setSearchOpen(true)} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2 text-xs text-white/60"><Search size={14}/> Search <kbd className="ml-2 border border-white/10 px-1">/</kbd></button></div>
         <button onClick={() => setMenu(v => !v)} className="rounded-xl border border-white/10 p-2 md:hidden"><Menu size={18}/></button>
       </div>
     </header>
@@ -68,6 +82,24 @@ export default function Home() {
         <div className="mb-4 flex justify-between text-[10px] font-bold tracking-[.2em] text-white/40"><span>COURSE MAP</span><span>{done.length}/{lessons.length}</span></div>
         <div className="mb-6 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-gradient-to-r from-violet to-mint transition-all" style={{width: progress + "%"}}/></div>
         <nav className="space-y-1">{lessons.map((item, i) => <button key={item.id} onClick={() => go(i)} className={`flex w-full items-start gap-3 rounded-2xl p-3 text-left transition ${active === i ? "bg-violet/10 ring-1 ring-violet/20" : "hover:bg-white/[.04]"}`}><span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs ${done.includes(item.id) ? "bg-mint/15 text-mint" : active === i ? "bg-violet text-[#17131f]" : "bg-white/[.06] text-white/40"}`}>{done.includes(item.id) ? <Check size={14}/> : String(i+1).padStart(2,"0")}</span><span><span className="block text-sm font-medium text-white/80">{item.title}</span><span className="mt-1 block text-[10px] text-white/30">{item.time} · {item.group.split(" · ")[1]}</span></span></button>)}</nav>
+        <div className="mt-7 border-t border-white/[.07] pt-5">
+          <div className="mb-3 text-[10px] font-bold tracking-[.2em] text-white/40">MODULE 02 · COURSE OUTLINE</div>
+          <div className="mb-3 rounded-xl border border-violet/20 bg-violet/[.06] p-3">
+            <div className="text-xs font-semibold text-violet">Production-Grade Prompting, Agents &amp; Tool Use</div>
+            <p className="mt-1 text-[10px] leading-4 text-white/45">Current module · 209 minutes</p>
+          </div>
+          <div className="space-y-1">
+            {moduleOutline.map((m,i)=><details key={m.n} open={m.n==="02"} className="group rounded-xl border border-white/[.06] bg-white/[.015]">
+              <summary className={`flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-left ${m.n==="02"?"text-violet":"text-white/65"}`}>
+                <span className="w-5 text-[10px] tabular-nums text-white/30">{m.n}</span>
+                <span className="flex-1 text-[11px] font-medium leading-4">{m.title}</span>
+                {m.n==="02"&&<span className="rounded-full bg-violet/15 px-2 py-0.5 text-[9px] text-violet">HERE</span>}
+                <span className="text-[10px] text-white/25 group-open:rotate-90">›</span>
+              </summary>
+              {m.items.length>0&&<div className="space-y-1 border-t border-white/[.05] px-3 py-2 pl-10">{m.items.map(item=><div key={item} className="text-[10px] leading-5 text-white/35">· {item}</div>)}</div>}
+            </details>)}
+          </div>
+        </div>
         <div className="mt-8 rounded-2xl border border-white/[.07] bg-white/[.025] p-4"><div className="flex items-center gap-2 text-xs font-semibold text-violet"><Lightbulb size={14}/> STUDY TIP</div><p className="mt-2 text-xs leading-5 text-white/45">One idea → one example → one quick check. Learn by doing.</p></div>
         <p className="mt-5 text-[10px] leading-5 text-white/25">Independent study companion.<br/>Not an official Anthropic product.</p>
       </div></aside>
@@ -102,7 +134,7 @@ export default function Home() {
                 </div>
                 <div className="mt-3 rounded-lg bg-rose-300/[.06] px-3 py-2 text-xs text-rose-100/80">Never edit · summarize · drop · redacted blocks also stay intact</div>
               </div>
-            </div> : {active===3 ? <div className="grid gap-3 sm:grid-cols-4">{[["MODEL","Chooses a tool","border-violet/40 bg-violet/10"],["CALL","Requests action","border-sky-400/40 bg-sky-400/10"],["APP","Executes tool","border-amber-300/40 bg-amber-300/10"],["RESULT","Returns output","border-mint/40 bg-mint/10"]].map((x,i)=><div key={x[0]} className="relative"><div className={`rounded-2xl border p-4 ${x[2]}`}><div className="text-[10px] tracking-[.2em] text-white/40">{x[0]}</div><div className="mt-2 text-sm font-medium">{x[1]}</div></div>{i<3&&<span className="absolute -right-3 top-1/2 z-10 hidden text-violet sm:block">→</span>}</div>)}<div className="sm:col-span-4 flex items-center justify-center gap-2 text-xs text-violet/80"><ArrowDown size={14}/> Tool result becomes context for the next model step ↺</div></div> :
+            </div> : active===3 ? <div className="grid gap-3 sm:grid-cols-4">{[["MODEL","Chooses a tool","border-violet/40 bg-violet/10"],["CALL","Requests action","border-sky-400/40 bg-sky-400/10"],["APP","Executes tool","border-amber-300/40 bg-amber-300/10"],["RESULT","Returns output","border-mint/40 bg-mint/10"]].map((x,i)=><div key={x[0]} className="relative"><div className={`rounded-2xl border p-4 ${x[2]}`}><div className="text-[10px] tracking-[.2em] text-white/40">{x[0]}</div><div className="mt-2 text-sm font-medium">{x[1]}</div></div>{i<3&&<span className="absolute -right-3 top-1/2 z-10 hidden text-violet sm:block">→</span>}</div>)}<div className="sm:col-span-4 flex items-center justify-center gap-2 text-xs text-violet/80"><ArrowDown size={14}/> Tool result becomes context for the next model step ↺</div></div> :
               active===5 ? <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {[
